@@ -38,9 +38,6 @@ minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
   - electron@44.10.2  # CVE-2026-111497 (Node2Shell, CISA KEV): 44.9.3 bundles vulnerable Node 24.22.0; 44.10.2 bundles 24.22.2
   - pele@1.13.0  # the desktop diagram swap was parity-checked on it (math labels need 1.8.0+)
-  - cross-spawn@7.1.2  # GHSA-ghv9-86vm-4v8m (critical) + GHSA-m6qr-m48x-3xhh fixed in 7.1.0, GHSA-w3gc-668g-rf8f in 7.1.1; 7.1.2 fixes 7.1.0's Windows batch-file regression
-  - dompurify@3.5.0  # GHSA-hrxw-jjj6-2g2j (high, SAFE_FOR_TEMPLATES bypass); no 3.4.x fix will ship
-  - tar@7.5.24  # GHSA-ph3c-p786-j4rp (high, non-finite PAX size); the other tar advisories need 8.x
   - '@nous-research/ui@0.19.2'  # 0.19.1 without the licensed font files (Collapse, Rules, Mondwest, Neuebit); same code
 
 overrides:
@@ -68,6 +65,14 @@ overrides:
   yaml: 2.9.1
   vitest: 4.1.12
   '@vitest/mocker': 4.1.12
+  # Security pins (npm audit): minimatch GHSA-g3hv-75wg-m249 + GHSA-c859-jr93-m5j4,
+  # cross-spawn GHSA-ghv9-86vm-4v8m, react-router GHSA-2rq8-3rm6-2w8f + GHSA-qhgm-jj2j-75wj,
+  # ws GHSA-37g9-w4hg-h9qr. minimatch is range-scoped to ^10 so the eslint/config-array edge
+  # moves to 11.0.8 without forcing the minimatch@3/5/9 lines (apps/*) up a major.
+  minimatch@^10: 11.0.10
+  cross-spawn: 7.1.2
+  react-router: 8.5.1
+  ws: 8.23.0
 
 allowBuilds:
   unicode-animations: false
