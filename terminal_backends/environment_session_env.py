@@ -359,7 +359,8 @@ def _split_cwd_marker(output: str, marker: str, *, whole_line: bool = False) -> 
     that merely quotes the wrapper script (a ``pgrep``/``ps`` line for this very shell,
     ``cat /proc/$$/cmdline``) carries the ``printf`` format's literal ``%s`` between two
     copies of the marker, which would otherwise be reported as the directory the command
-    "fell back" to."""
+    "fell back" to.
+    """
     last = output.rfind(marker)
     if last == -1:
         return None
